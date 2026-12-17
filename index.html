@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Boyaya Duyarlı Güneş Pilleri (BDGP) - Etkinlik</title>
+    <style>
+        :root {
+            --primary: #d97706;
+            --primary-dark: #b45309;
+            --success: #16a34a;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-color: #1e293b;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 100%;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.8rem;
+        }
+
+        .instruction {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            background: #fef3c7;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #fde68a;
+        }
+
+        .question-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .question-title {
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+            color: #0f172a;
+        }
+
+        textarea {
+            width: 100%;
+            height: 80px;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            resize: vertical;
+            box-sizing: border-box;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.1);
+        }
+
+        .answer-box {
+            display: none;
+            margin-top: 12px;
+            background: #f0fdf4;
+            border-left: 4px solid var(--success);
+            padding: 12px;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #166534;
+            line-height: 1.5;
+        }
+
+        .show-answers .answer-box {
+            display: block;
+        }
+
+        .actions {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button.btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        button.btn:hover {
+            background: var(--primary-dark);
+        }
+
+        button.btn-secondary {
+            background: #64748b;
+        }
+        button.btn-secondary:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <h1>Boyaya Duyarlı Güneş Pilleri (BDGP)</h1>
+    <div class="instruction">
+        Aşağıdaki soruları yanıtlayınız. Cevaplarınızı yazdıktan sonra <strong>"Cevapları Kontrol Et / Göster"</strong> butonuna basarak doğru yanıtları görüntüleyebilirsiniz.
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="actions">
+        <button class="btn" onclick="toggleAnswers()">Cevapları Göster / Kontrol Et</button>
+        <button class="btn btn-secondary" onclick="resetForm()">Sıfırla</button>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1. BDGP’lerin temel bileşenleri nelerdir?",
+            a: "• İletken camlar (Anot ve katot görevi gören şeffaf elektrotlar)<br>• Yarı iletken tabaka (Genellikle Titanyum dioksit, TiO₂)<br>• Boya (Işığa duyarlı pigment / duyarlaştırıcı madde)<br>• Elektrolit (Genellikle iyot/triiyodür, I⁻/I₃⁻ redoks çifti içeren iletken sıvı veya çözelti)"
+        },
+        {
+            q: "2. BDGP'lerde ışığı absorbe ederek uyarılan bileşen hangisidir?",
+            a: "Boya (veya pigment / boyarmadde)."
+        },
+        {
+            q: "3. BDGP'lerde redoks çifti içeren elektrolit hangi bileşene elektron aktarır?",
+            a: "Güneş ışığını soğurup elektronunu vererek yükseltgenen (elektron kaybeden) boya molekülüne aktarır. (Böylece boyayı eski haline döndürerek döngünün devam etmesini sağlar)."
+        },
+        {
+            q: "4. BDGP’lerin geleneksel güneş pillerine göre avantajları nelerdir?",
+            a: "• Üretim maliyetlerinin çok daha düşük olması ve basit üretim süreçleri gerektirmesi.<br>• Düşük ışık şiddetinde (kapalı havalar veya iç mekan aydınlatmaları) bile verimli çalışabilmesi.<br>• Esnek yüzeylere uygulanabilmesi.<br>• Şeffaf / yarı şeffaf ve farklı renklerde üretilebilmeleri sayesinde estetik tasarımlara uygun olması.<br>• Çevre dostu malzemelerden (doğal boyalar vb.) yapılabilmeleri."
+        },
+        {
+            q: "5. BDGP’lerin geleneksel güneş pillerine göre dezavantajları nelerdir?",
+            a: "• Sıvı elektrolit kullanımından kaynaklı sızıntı, donma veya buharlaşma problemleri.<br>• Geleneksel silisyum tabanlı pillere göre enerji dönüşüm verimliliğinin daha düşük olması.<br>• Zamanla boyanın bozunması veya elektrolitin tükenmesi nedeniyle uzun süreli kararlılıklarının (ömürlerinin) kısa olması."
+        },
+        {
+            q: "6. BDGP’lerde hangi tür boyaların kullanılması pil verimini artırır?",
+            a: "• Görünür ışığı (güneş ışığını) geniş bir aralıkta ve çok iyi soğurabilen (absorbe eden) boyalar.<br>• Yarı iletken tabakaya (TiO₂ yüzeyine) sağlam tutunan / iyi bağ kurabilen boyalar.<br>• Işığı soğurduğunda elektronunu yarı iletkene kolayca ve hızlıca verebilen boyalar."
+        },
+        {
+            q: "7. BDGP'lerin verimini artırmak için farklı dalga boylarında ışık absorplayan iki veya daha fazla boyanın birlikte kullanılmasına ne denir?",
+            a: "Ortak duyarlaştırma (Ko-sensitizasyon / Eş-duyarlaştırma)"
+        },
+        {
+            q: "8. BDGP’lerde yaygın olarak kullanılan 3 tane doğal pigmentin ismini yazınız.",
+            a: "• Antosiyanin (böğürtlen, nar, kırmızı lahana vb.)<br>• Klorofil (ıspanak, çim vb. yeşil yapraklılar)<br>• Karotenoid / Karoten (havuç vb.)"
+        },
+        {
+            q: "9. BDGP'lerin binaların cam yüzeyleri, giyilebilir teknolojiler ve taşınabilir enerji sistemleri gibi alanlarda kullanılması bu pillerin hangi özelliğine bağlıdır?",
+            a: "Yarı şeffaf (transparan) olabilmelerine, esnek ve hafif olmalarına."
+        },
+        {
+            q: "10. Boyaya duyarlı güneş pillerinin (BDGP) üçüncü nesil fotovoltaik teknoloji olarak kabul edilmesinin iki temel nedeni nedir?",
+            a: "• Geleneksel piller gibi katı hal (silisyum) mekanizmasıyla çalışmamaları ancak nanoteknoloji ve elektrokimyasal (fotosenteze benzer) prensiplerle çalışmaları.<br>• Üretimlerinin yüksek sıcaklık ve yüksek teknoloji gerektirmemesi, çok daha basit yöntemlerle ve ucuz malzemelerle üretilebilmeleri."
+        }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questionsContainer');
+        container.innerHTML = '';
+
+        questions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <div class="question-title">${item.q}</div>
+                <textarea placeholder="Cevabınızı buraya yazınız..."></textarea>
+                <div class="answer-box"><strong>Doğru Cevap:</strong><br>${item.a}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function toggleAnswers() {
+        const container = document.getElementById('mainContainer');
+        container.classList.toggle('show-answers');
+    }
+
+    function resetForm() {
+        const container = document.getElementById('mainContainer');
+        container.classList.remove('show-answers');
+        document.querySelectorAll('textarea').forEach(ta => ta.value = '');
+    }
+
+    window.onload = renderQuestions;
+</script>
+
+</body>
+</html>
